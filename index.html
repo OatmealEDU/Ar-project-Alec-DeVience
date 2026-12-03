@@ -301,37 +301,42 @@
         </a-entity>
 
       </a-marker>
-<!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-09.patt">
+ <!-- Your custom marker -->
+      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-09.patt"
+                emitevents="true" replay-on-found>
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+        <!-- Parent Entity: stays still above the page -->
+        <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+          <!-- Child Entity: lays the text flat on the page -->
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Sea you again, 
-              dont know where,
-              dont know when" 
-                    align="center" 
-                    color="#00FF88" 
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Sea you again,
-              dont know where, 
-              dont know when" 
-                    align="center" 
-                    color="#003311" 
-                    position="0 0 -0.05"
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
+            <!-- LINE 1 -->
+            <a-entity position="-0.4 0.12 0"
+                      animation__slide="property: position; from: -0.4 0.12 0; to: 0 0.12 0; dur: 900; delay: 0; easing: easeOutCubic; startEvents: reveal">
+              <a-text value="Sea you again," align="center" color="#00FF88" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 0; easing: easeInQuad; startEvents: reveal"></a-text>
+              <a-text value="Sea you again," align="center" color="#003311" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 0; easing: easeInQuad; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- LINE 2 -->
+            <a-entity position="-0.4 0 0"
+                      animation__slide="property: position; from: -0.4 0 0; to: 0 0 0; dur: 900; delay: 1000; easing: easeOutCubic; startEvents: reveal">
+              <a-text value="dont know where," align="center" color="#00FF88" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 1000; easing: easeInQuad; startEvents: reveal"></a-text>
+              <a-text value="dont know where," align="center" color="#003311" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 1000; easing: easeInQuad; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- LINE 3 -->
+            <a-entity position="-0.4 -0.12 0"
+                      animation__slide="property: position; from: -0.4 -0.12 0; to: 0 -0.12 0; dur: 900; delay: 2000; easing: easeOutCubic; startEvents: reveal">
+              <a-text value="dont know when" align="center" color="#00FF88" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 2000; easing: easeInQuad; startEvents: reveal"></a-text>
+              <a-text value="dont know when" align="center" color="#003311" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 900; delay: 2000; easing: easeInQuad; startEvents: reveal"></a-text>
+            </a-entity>
 
           </a-entity>
           
