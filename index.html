@@ -15,6 +15,81 @@
           });
         }
       });
+
+            // Splits text into letters and animates each one (wave or drop)
+      AFRAME.registerComponent('letter-fx', {
+        schema: {
+          text:    { default: '' },
+          effect:  { default: 'wave', oneOf: ['wave', 'drop'] },
+          color:   { default: '#00FF88' },
+          shadow:  { default: '#003311' },
+          font:    { default: 'sourcecodepro' },
+          spacing: { default: 0.05 },
+          height:  { default: 0.06 },
+          speed:   { default: 0.6 },
+          stagger: { default: 90 },
+          dur:     { default: 900 }
+        },
+        init: function () {
+          var d = this.data;
+          var chars = Array.from(d.text);
+          var mid = (chars.length - 1) / 2;
+          this.letters = [];
+          this.start = null;
+          this.pending = false;
+
+          chars.forEach((ch, i) => {
+            if (ch === ' ') return;
+            var holder = document.createElement('a-entity');
+            [[d.shadow, -0.05], [d.color, 0]].forEach(function (layer) {
+              var t = document.createElement('a-text');
+              t.setAttribute('value', ch);
+              t.setAttribute('align', 'center');
+              t.setAttribute('font', d.font);
+              t.setAttribute('color', layer[0]);
+              t.setAttribute('position', '0 0 ' + layer[1]);
+              t.setAttribute('scale', '2 2 2');
+              t.setAttribute('side', 'double');
+              holder.appendChild(t);
+            });
+            this.el.appendChild(holder);
+            this.letters.push({ el: holder, x: (i - mid) * d.spacing, index: i });
+          });
+
+          this.el.addEventListener('reveal', () => { this.pending = true; });
+        },
+        tick: function (time) {
+          var d = this.data;
+
+          if (d.effect === 'wave') {
+            this.letters.forEach(function (L) {
+              var phase = (time / 1000) * d.speed * Math.PI * 2 - L.index * 0.5;
+              var o = L.el.object3D;
+              o.position.set(L.x, Math.sin(phase) * d.height, (Math.sin(phase) + 1) * d.height);
+              o.rotation.z = Math.sin(phase + 1.2) * 0.25;
+            });
+            return;
+          }
+
+          if (this.pending) { this.start = time; this.pending = false; }
+          this.letters.forEach((L) => {
+            var o = L.el.object3D;
+            if (this.start === null) { o.scale.setScalar(0.0001); return; }
+            var p = (time - this.start - L.index * d.stagger) / d.dur;
+            p = Math.max(0, Math.min(1, p));
+            o.scale.setScalar(p <= 0 ? 0.0001 : Math.min(1, p * 4));
+            o.position.set(L.x, 0, d.height * 20 * (1 - easeOutBounce(p)));
+          });
+        }
+      });
+
+      function easeOutBounce(x) {
+        var n1 = 7.5625, d1 = 2.75;
+        if (x < 1 / d1) return n1 * x * x;
+        if (x < 2 / d1) return n1 * (x -= 1.5 / d1) * x + 0.75;
+        if (x < 2.5 / d1) return n1 * (x -= 2.25 / d1) * x + 0.9375;
+        return n1 * (x -= 2.625 / d1) * x + 0.984375;
+      }
     </script>
   </head>
   <body style="margin: 0px; overflow: hidden;">
@@ -42,38 +117,13 @@
   </a-entity>
 </a-marker>
 
-      <!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-03.patt">
-        
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
-          
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-03.patt"
+                emitevents="true" replay-on-found>
+        <a-entity position="0 0.5 0">
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Stretching our sea legs" 
-                    align="center" 
-                    color="#00FF88" 
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
-
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Stretching our sea legs" 
-                    align="center" 
-                    color="#003311" 
-                    position="0 0 -0.05"
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
-
+            <a-entity letter-fx="text: Stretching our sea legs; effect: wave; height: 0.06; speed: 0.6"></a-entity>
           </a-entity>
-          
         </a-entity>
-
       </a-marker>
 
       <!-- Your custom marker -->
