@@ -239,7 +239,7 @@
         <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
         <a-entity position="0 0.5 0"
                   animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+                  animation__spin="property: rotation; to: 0 0 0; loop: true; dur: 3000; easing: linear">
           
           <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
           <a-entity rotation="-90 0 0">
@@ -268,33 +268,60 @@
         </a-entity>
 
       </a-marker>
-<!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-08.patt">
+ <!-- Your custom marker -->
+      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-08.patt"
+                emitevents="true" replay-on-found>
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+        <!-- Parent Entity: stays still above the page -->
+        <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
+          <!-- Child Entity: lays the text flat on the page -->
           <a-entity rotation="-90 0 0">
-            
-            <!-- Main Text -->
-            <a-text value="Victorious Sea Dogs" 
-                    align="center" 
-                    color="#70A3FA" 
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
 
-            <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Victorious Sea Dogs" 
-                    align="center" 
-                    color="#991717" 
-                    position="0 0 -0.05"
-                    scale="2 2 2"
-                    side="double">
-            </a-text>
+            <!-- COPY 1 (top) -->
+            <a-entity position="0 0.34 0"
+                      animation__drop="property: position; from: 0 0.34 0; to: 0 0.24 0; dur: 600; delay: 0; easing: easeOutBack; startEvents: reveal">
+              <a-text value="Victorious Sea Dogs" align="center" color="#70A3FA" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.35; dur: 600; delay: 0; startEvents: reveal"></a-text>
+              <a-text value="Victorious Sea Dogs" align="center" color="#991717" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.35; dur: 600; delay: 0; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- COPY 2 -->
+            <a-entity position="0 0.22 0"
+                      animation__drop="property: position; from: 0 0.22 0; to: 0 0.12 0; dur: 600; delay: 300; easing: easeOutBack; startEvents: reveal">
+              <a-text value="Victorious Sea Dogs" align="center" color="#70A3FA" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.65; dur: 600; delay: 300; startEvents: reveal"></a-text>
+              <a-text value="Victorious Sea Dogs" align="center" color="#991717" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.65; dur: 600; delay: 300; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- COPY 3 (middle, solid) -->
+            <a-entity position="0 0.1 0"
+                      animation__drop="property: position; from: 0 0.1 0; to: 0 0 0; dur: 600; delay: 600; easing: easeOutBack; startEvents: reveal">
+              <a-text value="Victorious Sea Dogs" align="center" color="#70A3FA" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 600; delay: 600; startEvents: reveal"></a-text>
+              <a-text value="Victorious Sea Dogs" align="center" color="#991717" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 1; dur: 600; delay: 600; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- COPY 4 -->
+            <a-entity position="0 -0.02 0"
+                      animation__drop="property: position; from: 0 -0.02 0; to: 0 -0.12 0; dur: 600; delay: 900; easing: easeOutBack; startEvents: reveal">
+              <a-text value="Victorious Sea Dogs" align="center" color="#70A3FA" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.65; dur: 600; delay: 900; startEvents: reveal"></a-text>
+              <a-text value="Victorious Sea Dogs" align="center" color="#991717" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.65; dur: 600; delay: 900; startEvents: reveal"></a-text>
+            </a-entity>
+
+            <!-- COPY 5 (bottom) -->
+            <a-entity position="0 -0.14 0"
+                      animation__drop="property: position; from: 0 -0.14 0; to: 0 -0.24 0; dur: 600; delay: 1200; easing: easeOutBack; startEvents: reveal">
+              <a-text value="Victorious Sea Dogs" align="center" color="#70A3FA" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.35; dur: 600; delay: 1200; startEvents: reveal"></a-text>
+              <a-text value="Victorious Sea Dogs" align="center" color="#991717" position="0 0 -0.05" scale="2 2 2" side="double" opacity="0"
+                      animation__fade="property: text.opacity; from: 0; to: 0.35; dur: 600; delay: 1200; startEvents: reveal"></a-text>
+            </a-entity>
 
           </a-entity>
           
