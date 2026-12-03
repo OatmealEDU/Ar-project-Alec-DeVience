@@ -161,8 +161,9 @@
         </a-entity>
 
       </a-marker>
-<!-- Your custom marker -->
-      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-05.patt">
+ <!-- Your custom marker -->
+      <a-marker type="pattern" url="assets/pattern-Alec_deVone_page_zine_aitemplate-05.patt"
+                emitevents="true" replay-on-found>
         
         <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
         <a-entity position="0 0.5 0"
@@ -173,22 +174,24 @@
           <a-entity rotation="-90 0 0">
             
             <!-- Main Text -->
-            <a-text value="Becoming Legends,
-              Sailing for Fortune" 
+            <a-text value="Becoming Legends,&#10;Sailing for Fortune" 
                     align="center" 
                     color="#00F2BD" 
                     scale="2 2 2"
-                    side="double">
+                    side="double"
+                    opacity="0"
+                    animation__fade="property: text.opacity; from: 0; to: 1; dur: 1500; easing: easeInQuad; startEvents: reveal">
             </a-text>
 
             <!-- Shadow Text Layer for 3D depth -->
-            <a-text value="Becoming Legends,
-              Sailing for Fortune" 
+            <a-text value="Becoming Legends,&#10;Sailing for Fortune" 
                     align="center" 
                     color="#8A00C7" 
                     position="0 0 -0.05"
                     scale="2 2 2"
-                    side="double">
+                    side="double"
+                    opacity="0"
+                    animation__fade="property: text.opacity; from: 0; to: 1; dur: 1500; easing: easeInQuad; startEvents: reveal">
             </a-text>
 
           </a-entity>
